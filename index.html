@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datos de Salud Fantasma — ICASS, RGPD y trazabilidad rota</title>
+  <meta name="description" content="Editorial documental sobre tratamiento de datos de salud, categorías especiales, trazabilidad administrativa y reclamación ante la AEPD frente al ICASS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);
+      --text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+      --text-base:clamp(1rem,.95rem + .25vw,1.125rem);
+      --text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+      --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+      --text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+      --text-3xl:clamp(2.5rem,1rem + 4vw,5rem);
+      --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;
+      --color-bg:#f7f6f2;--color-surface:#fbfbf9;--color-surface-2:#f1efea;--color-surface-3:#e8e4dc;--color-border:#d4d1ca;--color-text:#28251d;--color-text-muted:#6d6a63;--color-primary:#01696f;--color-primary-2:#0e8b92;--color-alert:#a13544;--color-alert-2:#dd6974;--color-ink:#0f1115;--color-hero:#11131a;--color-good:#437a22;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.06);--shadow-md:0 10px 30px rgba(0,0,0,.08);--shadow-lg:0 24px 70px rgba(0,0,0,.14);
+      --radius-sm:.5rem;--radius-md:.9rem;--radius-lg:1.4rem;--radius-xl:2rem;--font-display:'Instrument Serif', Georgia, serif;--font-body:'Inter', system-ui, sans-serif;
+    }
+    [data-theme="dark"]{
+      --color-bg:#101116;--color-surface:#151821;--color-surface-2:#1b1f2a;--color-surface-3:#222735;--color-border:#2f3444;--color-text:#ece8de;--color-text-muted:#a39d90;--color-primary:#58a8b1;--color-primary-2:#89d2db;--color-alert:#ff6d7b;--color-alert-2:#ff9ca6;--color-ink:#06070a;--color-hero:#090b10;--color-good:#8ac56c;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.22);--shadow-md:0 12px 34px rgba(0,0,0,.33);--shadow-lg:0 36px 90px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.65;background:
+      radial-gradient(circle at 20% 0%, rgba(88,168,177,.14), transparent 32%),
+      radial-gradient(circle at 100% 10%, rgba(255,109,123,.10), transparent 28%),
+      linear-gradient(180deg,var(--color-bg),var(--color-hero) 140%);
+      color:var(--color-text);min-height:100vh}
+    a{color:var(--color-primary-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    img,svg{display:block;max-width:100%}
+    .shell{width:min(1180px,calc(100% - 2rem));margin:0 auto}
+    .skip{position:absolute;left:-999px;top:auto}
+    .skip:focus{left:1rem;top:1rem;background:var(--color-primary);color:#fff;padding:.6rem .9rem;border-radius:.6rem;z-index:10}
+    .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--color-bg) 84%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--color-border) 70%, transparent)}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) 0;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.85rem;font-weight:700;letter-spacing:.02em}
+    .brand-mark{width:2.5rem;height:2.5rem;border-radius:999px;background:linear-gradient(135deg,var(--color-alert),var(--color-primary));display:grid;place-items:center;box-shadow:var(--shadow-md)}
+    .brand-mark svg{width:1.25rem;height:1.25rem;color:white}
+    .nav{display:flex;gap:1rem;flex-wrap:wrap}
+    .nav a{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);color:var(--color-text)}
+    .hero{padding:clamp(4rem,8vw,8rem) 0 3rem;border-bottom:1px solid color-mix(in srgb,var(--color-border) 72%, transparent)}
+    .eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:.42rem .72rem;border:1px solid color-mix(in srgb,var(--color-alert) 40%, var(--color-border));border-radius:999px;background:color-mix(in srgb,var(--color-alert) 10%, transparent);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.13em;color:var(--color-alert-2)}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--space-12);align-items:end;margin-top:1.25rem}
+    h1,h2,h3{font-family:var(--font-display);line-height:1.02;font-weight:400;text-wrap:balance}
+    h1{font-size:var(--text-3xl);max-width:10ch;letter-spacing:-.03em}
+    .lead{margin-top:1.25rem;max-width:64ch;color:var(--color-text-muted);font-size:var(--text-lg)}
+    .hero-card,.panel,.quote,.doc-card,.stat,.timeline-item,.law-card{background:linear-gradient(180deg,color-mix(in srgb,var(--color-surface) 92%, transparent),color-mix(in srgb,var(--color-surface-2) 90%, transparent));border:1px solid color-mix(in srgb,var(--color-border) 78%, transparent);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+    .hero-card{padding:var(--space-8)}
+    .hero-card p{color:var(--color-text-muted)}
+    .hero-card strong{color:var(--color-text)}
+    main{padding:var(--space-12) 0 var(--space-24)}
+    section{padding:var(--space-12) 0;border-bottom:1px solid color-mix(in srgb,var(--color-border) 72%, transparent)}
+    section:last-child{border-bottom:none}
+    .section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:var(--space-8);margin-bottom:var(--space-8)}
+    .section-kicker{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.16em;color:var(--color-text-muted);padding-top:.5rem}
+    h2{font-size:var(--text-2xl)}
+    .section-copy{color:var(--color-text-muted);max-width:66ch}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6)}
+    .panel{padding:var(--space-8)}
+    .panel h3,.law-card h3,.doc-card h3{font-size:var(--text-xl);margin-bottom:.8rem}
+    .panel p,.law-card p,.doc-card p,.quote p,.timeline-item p,.stat p,.stat li{color:var(--color-text-muted)}
+    .quote{padding:var(--space-8);border-left:4px solid var(--color-alert)}
+    .quote p{font-size:var(--text-lg);color:var(--color-text)}
+    .quote small{display:block;margin-top:1rem;color:var(--color-text-muted);font-size:var(--text-sm)}
+    .timeline{display:grid;gap:var(--space-5)}
+    .timeline-item{padding:var(--space-6);position:relative;overflow:hidden}
+    .timeline-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--color-primary),var(--color-alert))}
+    .timeline-meta{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.16em;color:var(--color-primary-2);margin-bottom:.7rem}
+    .laws{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6)}
+    .law-card{padding:var(--space-8)}
+    .law-chip{display:inline-block;margin-bottom:1rem;padding:.35rem .6rem;border-radius:999px;background:color-mix(in srgb,var(--color-primary) 12%, transparent);color:var(--color-primary-2);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.13em}
+    .doc-stack{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-6)}
+    .doc-card{padding:var(--space-8)}
+    .doc-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .doc-meta span{font-size:var(--text-xs);padding:.35rem .55rem;border-radius:999px;background:var(--color-surface-3);color:var(--color-text-muted)}
+    .filename{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--text-sm);word-break:break-word;padding:1rem;border-radius:1rem;background:color-mix(in srgb,var(--color-ink) 55%, transparent);color:#d8ecf0;border:1px solid color-mix(in srgb,var(--color-primary) 30%, var(--color-border))}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-5)}
+    .stat{padding:var(--space-6)}
+    .stat strong{display:block;font-size:var(--text-xl);font-weight:800;font-family:var(--font-body);margin-bottom:.4rem;color:var(--color-text)}
+    .editorial{padding:var(--space-10);border-radius:var(--radius-xl);background:linear-gradient(145deg,color-mix(in srgb,var(--color-ink) 70%, var(--color-surface)), color-mix(in srgb,var(--color-surface-2) 88%, transparent));border:1px solid color-mix(in srgb,var(--color-alert) 22%, var(--color-border));box-shadow:var(--shadow-lg)}
+    .editorial p{font-size:clamp(1.05rem,1rem + .4vw,1.28rem);max-width:70ch;color:#e7e1d4}
+    .editorial p + p{margin-top:1rem}
+    .footer{padding:var(--space-10) 0 var(--space-16);color:var(--color-text-muted)}
+    .footer-box{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:var(--space-6);border-top:1px solid color-mix(in srgb,var(--color-border) 70%, transparent)}
+    .list{padding-left:1.2rem}
+    .list li{margin:.45rem 0;color:var(--color-text-muted)}
+    @media (max-width: 980px){
+      .hero-grid,.section-head,.doc-stack,.laws,.stats,.grid-3,.grid-2{grid-template-columns:1fr}
+      h1{max-width:14ch}
+    }
+    @media (max-width: 640px){
+      .shell{width:min(100% - 1rem,1180px)}
+      .topbar-inner{align-items:flex-start;flex-direction:column}
+      .nav{gap:.7rem}
+      .panel,.hero-card,.quote,.doc-card,.law-card,.editorial,.timeline-item,.stat{padding:1.1rem}
+      section{padding:2.2rem 0}
+      .lead{font-size:1.05rem}
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido" class="skip">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand" aria-label="Datos de Salud Fantasma">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16"/><path d="M12 4v16"/><circle cx="12" cy="12" r="9" opacity=".35"/></svg>
+        </span>
+        <div>
+          <div>Datos de Salud Fantasma</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);font-weight:500;letter-spacing:.08em;text-transform:uppercase">ICASS · RGPD · AEPD</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#apertura">Apertura</a>
+        <a href="#cronologia">Cronología</a>
+        <a href="#juridico">Base jurídica</a>
+        <a href="#tecnico">Lectura técnica</a>
+        <a href="#documentos">Documentos</a>
+      </nav>
+      <button class="theme-toggle" data-theme-toggle aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="shell">
+      <span class="eyebrow">Editorial documental · actualización junio 2026</span>
+      <div class="hero-grid">
+        <div>
+          <h1>Cuando una etiqueta inventada entra en producción.</h1>
+          <p class="lead">Este dossier público reúne el núcleo narrativo, jurídico y técnico de un mismo problema: la atribución y uso de una supuesta enfermedad mental sin diagnóstico clínico, sin informe médico y sin resolución judicial, tratada como si fuera un dato de salud real dentro de expedientes administrativos sensibles.</p>
+        </div>
+        <aside class="hero-card">
+          <h3 style="font-family:var(--font-body);font-size:var(--text-lg);font-weight:700;margin-bottom:.9rem">Punto de ruptura</h3>
+          <p>La reclamación ante la Agencia Española de Protección de Datos pide investigar si el ICASS ha realizado un tratamiento y/o comunicación ilícita de datos relativos a la salud mental, así como la supresión y limitación de cualquier referencia no acreditada.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main id="contenido" class="shell">
+    <section id="apertura">
+      <div class="section-head">
+        <div class="section-kicker">01 · Apertura</div>
+        <div>
+          <h2>Esto ya no es un hilo. Es un registro.</h2>
+          <p class="section-copy">Los datos relativos a la salud están considerados por la AEPD como una categoría especial especialmente protegida, y el artículo 9 del RGPD parte de una regla general de prohibición para su tratamiento salvo que concurra una base legitimadora concreta.</p>
+        </div>
+      </div>
+      <div class="editorial">
+        <p>No estamos ante una diferencia de criterio. No estamos ante una frase desafortunada. Estamos ante algo más inquietante: la posibilidad de que una administración introduzca en su sistema una etiqueta clínica inexistente, la haga circular como si fuera cierta y la utilice en decisiones que afectan a la vida familiar.</p>
+        <p>En ciberseguridad, cuando un dato sin integridad verificable entra en el núcleo de decisión, ya no hablas de opinión: hablas de corrupción del dato, contaminación del proceso y riesgo sistémico. En derechos fundamentales, la gravedad es aún mayor, porque el objeto alterado no es una máquina: es una persona.</p>
+      </div>
+    </section>
+
+    <section id="cronologia">
+      <div class="section-head">
+        <div class="section-kicker">02 · Cronología</div>
+        <div>
+          <h2>Del territorio a los despachos.</h2>
+          <p class="section-copy">La secuencia pública que has ido construyendo en LinkedIn ya dibuja una progresión muy clara: contexto criminal local, queja formal al Gobierno de Cantabria, denuncia del patrón administrativo y, finalmente, reclamación ante la AEPD por datos de salud.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-meta">Nov 2024 · May 2026</div>
+          <p>Tu relato sitúa durante 18 meses un contexto de tiroteos, asesinatos y utilización de menores como testaferros para blanquear dinero en el entorno de Torrelavega y la Operación Besaya.</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-meta">1 de junio de 2026</div>
+          <p>Presentas queja formal al Gobierno de Cantabria solicitando expedientes, comunicaciones de riesgo, medidas adoptadas, auditoría interna y depuración de responsabilidades técnicas y políticas.</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-meta">2 de junio de 2026</div>
+          <p>Formalizas reclamación ante la AEPD por el uso de una supuesta enfermedad mental en expedientes de protección de menores, sosteniendo que no existe soporte clínico, judicial ni base jurídica comunicada para ese tratamiento.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="juridico">
+      <div class="section-head">
+        <div class="section-kicker">03 · Base jurídica</div>
+        <div>
+          <h2>Categorías especiales, base de licitud y deber de explicación.</h2>
+          <p class="section-copy">El artículo 9 del RGPD prohíbe con carácter general el tratamiento de datos relativos a la salud y solo lo permite cuando concurre alguna excepción tasada, como consentimiento explícito, interés público esencial con base normativa suficiente o fines de asistencia o gestión sanitaria con sus garantías específicas.</p>
+        </div>
+      </div>
+      <div class="laws">
+        <article class="law-card">
+          <span class="law-chip">Artículo 9 RGPD</span>
+          <h3>Regla de prohibición</h3>
+          <p>Los datos relativos a la salud forman parte de las categorías especiales y su tratamiento está especialmente restringido.</p>
+        </article>
+        <article class="law-card">
+          <span class="law-chip">Artículos 12, 13 y 14 RGPD</span>
+          <h3>Deber de información</h3>
+          <p>En tu reclamación sostienes que no se te ha facilitado de forma clara la base jurídica, los destinatarios, los plazos de conservación ni la identidad del Delegado de Protección de Datos del ICASS.</p>
+        </article>
+        <article class="law-card">
+          <span class="law-chip">Derechos del interesado</span>
+          <h3>Acceso y rectificación</h3>
+          <p>La AEPD recuerda que el derecho de acceso permite conocer fines, categorías, destinatarios, plazo de conservación y derechos asociados, y que la rectificación procede frente a datos inexactos sin dilación indebida.</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:var(--space-6)">
+        <div class="panel">
+          <h3>Lo que afirmas en la reclamación</h3>
+          <ul class="list">
+            <li>Se te atribuye la condición de “enfermo mental” o similar sin diagnóstico, informe médico ni resolución judicial.</li>
+            <li>Esa etiqueta se habría incorporado a expedientes de protección de menores y afectado a valoraciones administrativas sobre tu entorno familiar.</li>
+            <li>No se habría justificado qué base jurídica concreta legitima la creación, uso ni posible comunicación de ese dato.</li>
+          </ul>
+        </div>
+        <div class="quote">
+          <p>Si un sistema administrativo necesita tratar un dato de salud, debe poder explicar su origen, su base legal, sus destinatarios y su trazabilidad. Si no puede hacerlo, no hay gobernanza: hay opacidad.</p>
+          <small>Lectura combinada de RGPD, AEPD y la reclamación incorporada al dossier.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="tecnico">
+      <div class="section-head">
+        <div class="section-kicker">04 · Lectura técnica</div>
+        <div>
+          <h2>Un dato corrupto en el núcleo del sistema.</h2>
+          <p class="section-copy">Tu metáfora es potente porque es técnicamente comprensible: si una etiqueta sin soporte verificable contamina la lógica de decisión, el sistema sigue funcionando formalmente, pero sus salidas dejan de ser confiables.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>Origen no validado</h3>
+          <p>La reclamación plantea que la categoría clínica no nace de una prueba médica acreditada, sino de una construcción administrativa que se comporta como si fuera un dato sanitario cierto.</p>
+        </article>
+        <article class="panel">
+          <h3>Persistencia del error</h3>
+          <p>El problema no sería solo la mención inicial, sino su perpetuación en expedientes y sistemas internos pese al ejercicio de derechos de acceso, rectificación, limitación y supresión.</p>
+        </article>
+        <article class="panel">
+          <h3>Propagación opaca</h3>
+          <p>Uno de los ejes más serios del escrito es averiguar si esos datos pudieron comunicarse a otros profesionales, servicios o administraciones sin una base suficientemente explicada.</p>
+        </article>
+      </div>
+      <div class="stats" style="margin-top:var(--space-6)">
+        <article class="stat"><strong>0</strong><p>Diagnósticos clínicos aportados para sustentar la etiqueta, según lo expuesto en la reclamación.</p></article>
+        <article class="stat"><strong>0</strong><p>Informes médicos señalados como soporte de la supuesta enfermedad mental en el texto aportado.</p></article>
+        <article class="stat"><strong>0</strong><p>Resoluciones judiciales citadas que acrediten esa condición de salud.</p></article>
+        <article class="stat"><strong>5</strong><p>Medidas principales solicitadas a la AEPD: investigación, comprobación, supresión, limitación y medidas correctoras o sancionadoras.</p></article>
+      </div>
+    </section>
+
+    <section id="documentos">
+      <div class="section-head">
+        <div class="section-kicker">05 · Documentos</div>
+        <div>
+          <h2>La pieza central del dossier.</h2>
+          <p class="section-copy">El documento que has adjuntado articula hechos, fundamentos jurídicos y peticiones concretas de investigación y corrección frente al ICASS, con anonimización de menores y foco en el tratamiento de datos de salud.</p>
+        </div>
+      </div>
+      <div class="doc-stack">
+        <article class="doc-card">
+          <div class="doc-meta"><span>PDF</span><span>AEPD</span><span>2 junio 2026</span></div>
+          <h3>Reclamación por tratamiento ilícito de datos de salud</h3>
+          <p>El escrito solicita, entre otras cosas, que se investigue si ha existido tratamiento o comunicación ilícita de datos relativos a la salud mental, que se suprima cualquier referencia no acreditada y que se limite el tratamiento futuro a datos con soporte clínico y base de licitud adecuada.</p>
+          <div class="filename" style="margin-top:1rem">Reclamacion_AEPD_Tratamiento_Ilicito_Datos_Salud_ICASS_2026-06-02x.pdf</div>
+        </article>
+        <article class="doc-card">
+          <h3>Qué hace fuerte este PDF</h3>
+          <ul class="list">
+            <li>No se queda en la queja emocional: formula hechos, artículos, derechos afectados y peticiones concretas.</li>
+            <li>Conecta protección de datos, honor, vida familiar y exactitud del dato en una sola pieza coherente.</li>
+            <li>Sirve como ancla documental para la narrativa pública que has ido desplegando en LinkedIn.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="cierre">
+      <div class="section-head">
+        <div class="section-kicker">06 · Cierre</div>
+        <div>
+          <h2>El problema no es solo la etiqueta. Es el sistema que la acepta.</h2>
+          <p class="section-copy">Según la AEPD, la salud es una materia especialmente protegida, y tus derechos respecto de esos datos incluyen acceso a la información de tratamiento y rectificación de datos inexactos.</p>
+        </div>
+      </div>
+      <div class="quote">
+        <p>Una administración puede equivocarse. Lo intolerable es otra cosa: que convierta una hipótesis en dato, un dato en expediente y un expediente en verdad operativa. Ahí no falla solo un criterio. Falla la integridad completa del sistema.</p>
+        <small>Editorial construida a partir del escrito presentado y del marco RGPD/AEPD sobre datos de salud.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer-box">
+      <p>Editorial HTML preparada como pieza documental pública, con enfoque jurídico, técnico y narrativo.</p>
+      <p>Se han omitido o anonimizado datos personales y de menores en el contenido descriptivo cuando no son necesarios para la finalidad informativa.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const btn=document.querySelector('[data-theme-toggle]');
+      const root=document.documentElement;
+      let theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      root.setAttribute('data-theme',theme);
+      function icon(){
+        btn.innerHTML=theme==='dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>';
+        btn.setAttribute('aria-label', theme==='dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+      }
+      icon();
+      btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.setAttribute('data-theme',theme);icon();});
+    })();
+  </script>
+</body>
+</html>
